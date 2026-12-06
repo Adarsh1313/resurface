@@ -75,7 +75,7 @@ export function HowItWorks() {
       <div className="ls-page">
         <p className="ls-label">how it works</p>
         <h2 id="ls-how-title" className="ls-h2">
-          Save, sink, <em>surface</em>.
+          Save, sink, surface.
         </h2>
         <ol className="ls-steps">
           {STEPS.map((s) => (
@@ -152,7 +152,7 @@ export function Digest() {
         <div>
           <p className="ls-label">the digest</p>
           <h2 id="ls-digest-title" className="ls-h2">
-            Five saves. One email. <em>Three</em> buttons.
+            Five saves. One email. Three buttons.
           </h2>
           <ul className="ls-facts">
             <li>
@@ -189,7 +189,7 @@ export function Dashboard() {
       <div className="ls-page">
         <p className="ls-label">the dashboard</p>
         <h2 id="ls-dash-title" className="ls-h2">
-          Your habits, <em>not</em> a list.
+          Your habits, not a list.
         </h2>
         <div className="ls-dash-grid">
           <figure className="ls-dash-shot">

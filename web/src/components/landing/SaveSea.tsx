@@ -63,7 +63,7 @@ function computeLayout(w: number, vh: number, copyBottom: number): Layout {
     const header = 104;
     const row = 104;
     const pad = 12;
-    const paper = { x: 12, y: water + 76, w: paperW, h: header + row * 5 + 196, header, row, pad };
+    const paper = { x: 12, y: water + 76, w: paperW, h: header + row * 5 + 236, header, row, pad };
     const depthTop = water + 70;
     const depthRange = 560;
     const cardW = paperW - pad * 2;
@@ -93,7 +93,7 @@ function computeLayout(w: number, vh: number, copyBottom: number): Layout {
   const header = 104;
   const row = 92;
   const pad = 16;
-  const paper = { x: right - paperW, y: 92, w: paperW, h: header + row * 5 + 150, header, row, pad };
+  const paper = { x: right - paperW, y: 92, w: paperW, h: header + row * 5 + 176, header, row, pad };
   const depthTop = water + 60;
   const depthRange = 560;
   const cardW = paperW - pad * 2;
@@ -164,6 +164,7 @@ export function SaveSea({ copyRef }: { copyRef: React.RefObject<HTMLDivElement |
   const shallows = useRef<HTMLDivElement | null>(null);
   const paperEl = useRef<HTMLDivElement | null>(null);
   const ghost = useRef<HTMLDivElement | null>(null);
+  const inviteEl = useRef<HTMLDivElement | null>(null);
   const arc = useRef<SVGCircleElement | null>(null);
   const clock = useRef<HTMLSpanElement | null>(null);
 
@@ -232,6 +233,10 @@ export function SaveSea({ copyRef }: { copyRef: React.RefObject<HTMLDivElement |
       const a = easeOut(span(v, 0.45, 0.95));
       paperEl.current.style.opacity = String(a);
       paperEl.current.style.transform = `translate3d(0, ${(1 - a) * 48}px, 0)`;
+      if (inviteEl.current) {
+        inviteEl.current.style.opacity = paperEl.current.style.opacity;
+        inviteEl.current.style.transform = paperEl.current.style.transform;
+      }
     }
   }, []);
 
@@ -463,88 +468,6 @@ export function SaveSea({ copyRef }: { copyRef: React.RefObject<HTMLDivElement |
         </div>
       )}
 
-      {/* the digest sheet */}
-      {L && (
-        <section
-          ref={paperEl}
-          className="ls-paper"
-          aria-label="Your 8:00 am digest (demo)"
-          aria-hidden={!morning}
-          inert={!morning}
-          style={{ left: L.paper.x, top: L.paper.y, width: L.paper.w, minHeight: L.paper.h, '--row': `${L.paper.row}px`, '--paper-header': `${L.paper.header}px` } as React.CSSProperties}
-        >
-          <header className="ls-paper-head">
-            <p className="ls-paper-from">
-              <span>Resurface</span> <span aria-hidden>·</span> to you <span aria-hidden>·</span> 8:00 am
-            </p>
-            <h2 className="ls-paper-subject">
-              {allClear ? 'All clear. See you tomorrow.' : 'Five saves worth your morning'}
-            </h2>
-            <p className="ls-paper-count" aria-label={`${cleared} of 5 cleared`}>
-              {cleared}/5
-            </p>
-          </header>
-
-          {/* row slots: snoozed notices sit here under the (sunk) row */}
-          <ol className="ls-paper-slots" aria-hidden>
-            {DIGEST.map((s) => (
-              <li key={s.id} data-snoozed={rows[s.id] === 'snoozed' ? '' : undefined}>
-                <span>Snoozed until tomorrow, 8:00</span>
-              </li>
-            ))}
-          </ol>
-
-          <div className="ls-paper-invite">
-            <p className="ls-paper-invite-label">
-              <span className="ls-paper-invite-mark" aria-hidden>6</span>
-              <span>
-                <strong>Your invite.</strong> Resurface is invite-only while I let people in in small batches.
-              </span>
-            </p>
-            <InviteForm source="landing-hero" />
-            <p className="ls-paper-contact">
-              Questions first? <a href="mailto:hello@resurface.app">Contact me</a>
-            </p>
-          </div>
-        </section>
-      )}
-
-      {/* the ones that come back */}
-      {L &&
-        DIGEST.map((s) => {
-          const state = rows[s.id] ?? 'idle';
-          return (
-            <div
-              key={s.id}
-              ref={(el) => {
-                cardEls.current[s.id] = el;
-              }}
-              className="ls-card ls-card-rise"
-              data-state={state}
-              aria-hidden={!morning}
-              style={{ width: L.paper.w - L.paper.pad * 2, height: L.paper.row }}
-            >
-              <div className="ls-bob" style={{ animationDelay: `${-L.starts[s.id].d * 7}s` }}>
-                <div className="ls-row-sink">
-                  <SaveBody save={s} mobile={L.mobile}>
-                    <div className="ls-row-actions" inert={!morning}>
-                      <button type="button" onClick={() => setRow(s.id, 'opened')} aria-pressed={state === 'opened'}>
-                        {state === 'opened' ? 'Opened' : 'Open'}
-                      </button>
-                      <button type="button" onClick={() => setRow(s.id, 'reviewed')} aria-pressed={state === 'reviewed'}>
-                        {state === 'reviewed' ? 'Reviewed ✓' : 'Reviewed'}
-                      </button>
-                      <button type="button" onClick={() => setRow(s.id, 'snoozed')} aria-pressed={state === 'snoozed'}>
-                        {state === 'snoozed' ? 'Undo' : 'Snooze 1 day'}
-                      </button>
-                    </div>
-                  </SaveBody>
-                </div>
-              </div>
-            </div>
-          );
-        })}
-
       {/* the one control */}
       {L && (
         <div
@@ -602,6 +525,98 @@ export function SaveSea({ copyRef }: { copyRef: React.RefObject<HTMLDivElement |
           </button>
           <p id="ls-dial-caption" className="ls-dial-caption">
             {caption}
+          </p>
+        </div>
+      )}
+
+      {/* the digest sheet */}
+      {L && (
+        <section
+          ref={paperEl}
+          className="ls-paper"
+          aria-label="Your 8:00 am digest (demo)"
+          aria-hidden={!morning}
+          inert={!morning}
+          style={{ left: L.paper.x, top: L.paper.y, width: L.paper.w, minHeight: L.paper.h, '--row': `${L.paper.row}px`, '--paper-header': `${L.paper.header}px` } as React.CSSProperties}
+        >
+          <header className="ls-paper-head">
+            <p className="ls-paper-from">
+              <span>Resurface</span> <span aria-hidden>·</span> to you <span aria-hidden>·</span> 8:00 am
+            </p>
+            <h2 className="ls-paper-subject">
+              {allClear ? 'All clear. See you tomorrow.' : 'Five saves worth your morning'}
+            </h2>
+            <p className="ls-paper-count" aria-label={`${cleared} of 5 cleared`}>
+              {cleared}/5
+            </p>
+          </header>
+
+          {/* row slots: snoozed notices sit here under the (sunk) row */}
+          <ol className="ls-paper-slots" aria-hidden>
+            {DIGEST.map((s) => (
+              <li key={s.id} data-snoozed={rows[s.id] === 'snoozed' ? '' : undefined}>
+                <span>Snoozed until tomorrow, 8:00</span>
+              </li>
+            ))}
+          </ol>
+
+        </section>
+      )}
+
+      {/* the ones that come back */}
+      {L &&
+        DIGEST.map((s) => {
+          const state = rows[s.id] ?? 'idle';
+          return (
+            <div
+              key={s.id}
+              ref={(el) => {
+                cardEls.current[s.id] = el;
+              }}
+              className="ls-card ls-card-rise"
+              data-state={state}
+              aria-hidden={!morning}
+              style={{ width: L.paper.w - L.paper.pad * 2, height: L.paper.row }}
+            >
+              <div className="ls-bob" style={{ animationDelay: `${-L.starts[s.id].d * 7}s` }}>
+                <div className="ls-row-sink">
+                  <SaveBody save={s} mobile={L.mobile}>
+                    <div className="ls-row-actions" inert={!morning}>
+                      <button type="button" onClick={() => setRow(s.id, 'opened')} aria-pressed={state === 'opened'}>
+                        {state === 'opened' ? 'Opened' : 'Open'}
+                      </button>
+                      <button type="button" onClick={() => setRow(s.id, 'reviewed')} aria-pressed={state === 'reviewed'}>
+                        {state === 'reviewed' ? 'Reviewed ✓' : 'Reviewed'}
+                      </button>
+                      <button type="button" onClick={() => setRow(s.id, 'snoozed')} aria-pressed={state === 'snoozed'}>
+                        {state === 'snoozed' ? 'Undo' : 'Snooze 1 day'}
+                      </button>
+                    </div>
+                  </SaveBody>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+
+      {/* the P.S.: the invite, after the rows in reading order */}
+      {L && (
+        <div
+          ref={inviteEl}
+          className="ls-paper-invite"
+          aria-hidden={!morning}
+          inert={!morning}
+          style={{ left: L.paper.x, top: L.paper.y + L.paper.header + L.paper.row * 5, width: L.paper.w }}
+        >
+          <p className="ls-paper-invite-label">
+            <span className="ls-paper-invite-mark" aria-hidden>P.S.</span>
+            <span>
+              <strong>Your invite.</strong> Resurface is invite-only while I let people in, a few at a time.
+            </span>
+          </p>
+          <InviteForm source="landing-hero" />
+          <p className="ls-paper-contact">
+            Questions first? <a href="mailto:hello@resurface.app">Contact me</a>
           </p>
         </div>
       )}
