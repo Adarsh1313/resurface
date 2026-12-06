@@ -43,6 +43,14 @@
   --yt-red: #ff3d3d;
   --done: #2f7d4f;               /* "reviewed" tick on paper */
 
+  /* Video thumbnails in the demo (flat, muted, no photos) */
+  --thumb-moss: #4f6b4a;
+  --thumb-clay: #9a5b43;
+  --thumb-ink: #2c3a55;
+  --thumb-sand: #b59a6a;
+  --thumb-plum: #5e4560;
+  --thumb-slate: #46545a;
+
   /* ── Type ────────────────────────────────────────────────── */
   --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
   --font-body: var(--font-geist-sans), "Segoe UI", system-ui, sans-serif;
