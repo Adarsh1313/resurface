@@ -5,9 +5,12 @@ import { API_BASE_URL } from '@/lib/config';
 
 const API_BASE = API_BASE_URL;
 
-export function WaitlistForm({ source = 'landing' }: { source?: string }) {
+export type WaitlistState = 'idle' | 'loading' | 'done' | 'error';
+
+/** POST {API}/waitlist. Shared by every waitlist surface. */
+export function useWaitlist(source: string) {
   const [email, setEmail] = useState('');
-  const [state, setState] = useState<'idle' | 'loading' | 'done' | 'error'>('idle');
+  const [state, setState] = useState<WaitlistState>('idle');
   const [message, setMessage] = useState('');
 
   async function submit(e: React.FormEvent) {
@@ -36,6 +39,12 @@ export function WaitlistForm({ source = 'landing' }: { source?: string }) {
       setMessage(err instanceof Error ? err.message : 'Could not reach the server.');
     }
   }
+
+  return { email, setEmail, state, message, submit };
+}
+
+export function WaitlistForm({ source = 'landing' }: { source?: string }) {
+  const { email, setEmail, state, message, submit } = useWaitlist(source);
 
   if (state === 'done') {
     return (
