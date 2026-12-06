@@ -29,8 +29,24 @@ Replace the landing at `web/src/app/page.tsx` with a page whose hero acts out th
 - [x] Read playbook, repo docs, current landing
 - [x] Research + hero directions doc, pick
 - [x] Design system (DESIGN.md + tokens.css)
-- [ ] Hero scene (sea, dial, rise, digest, invite row)
-- [ ] Story sections + footer, remove old landing
-- [ ] Reviews: unslop, impeccable critique, checklist-design — fixes applied
-- [ ] Self-checks: squint/mute/screenshot, keyboard, reduced motion, 390 px, AA, LCP
-- [ ] Screenshots (desktop + mobile) in `docs/landing/screenshots/`
+- [x] Hero scene (sea, dial, rise, digest, invite row)
+- [x] Story sections + footer, remove old landing
+- [x] Reviews: unslop, impeccable critique, checklist-design — fixes applied
+- [x] Self-checks: squint/mute/screenshot, keyboard, reduced motion, 390 px, AA, LCP
+- [x] Screenshots (desktop + mobile) in `docs/landing/screenshots/`
+
+## Review log
+
+- **unslop**: light slop only. Italic emphasis spread across section headings; now only the hero and closing line use it.
+- **impeccable critique** (single context; the detector found nothing): the invite row's "6" read as a mistake, so it's now a "P.S." in the email's voice. Keyboard focus skipped the digest because of DOM order; it's now dial, then rows, then invite.
+- **checklist-design** (Landing Page + Waitlist): passes on headline, subhead, hero visual, one CTA (repeated at the end), benefits and objection handling (small print). Missing: social proof, waitlist count, queue position and referral. There is no real data or backend support for them, so none were invented.
+- **Contrast**: at 08:00 the caption sat on the orange horizon. It now sits under the waterline, and the warm band is pinned to the bottom 5.5rem of sky, so the copy never sits on orange.
+- **LCP**: 0.7 s on a local production build (the LCP element is the hero headline).
+- **Reduced motion**: the code path starts at 08:00 with the digest up, and no bob, wave or idle nudge runs. Not checked in a browser, because the preview pane can't emulate the media query.
+
+## Open caveats
+
+- "Contact me" points to `hello@resurface.app` (from the old footer). Check that the mailbox exists.
+- The founder note ("Why") is written in the owner's voice from README facts. The owner should read it and adjust it.
+- The dashboard image is a crop of `docs/images/dashboard.jpg`, cut so the real X handles in its digest column are out of frame.
+- `.claude/launch.json` (configs `web` on 3107 and `web-prod` on 3108) is git-ignored, so it isn't committed.
