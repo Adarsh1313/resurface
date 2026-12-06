@@ -195,10 +195,10 @@ export function Dashboard() {
         <div className="ls-dash-grid">
           <figure className="ls-dash-shot">
             <Image
-              src="/landing/dashboard.webp"
-              alt="The Resurface dashboard: a status bar of reviewed, pending and snoozed saves, a 39% rescue rate ring, a weekly rhythm chart and 22 hours of backlog debt."
-              width={772}
-              height={660}
+              src="/landing/dashboard-cards.webp"
+              alt="Resurface dashboard cards: a 39% rescue rate ring, a weekly rhythm chart of saved versus reviewed, 22 hours 47 minutes of backlog debt, a save clock heatmap and a platform split of 93 saves."
+              width={816}
+              height={499}
               sizes="(max-width: 760px) 100vw, 640px"
             />
           </figure>

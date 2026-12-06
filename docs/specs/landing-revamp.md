@@ -43,6 +43,7 @@ Replace the landing at `web/src/app/page.tsx` with a page whose hero acts out th
 - **Contrast**: at 08:00 the caption sat on the orange horizon. It now sits under the waterline, and the warm band is pinned to the bottom 5.5rem of sky, so the copy never sits on orange.
 - **LCP**: 0.7 s on a local production build (the LCP element is the hero headline).
 - **Reduced motion**: checked in headless Chrome with `--force-prefers-reduced-motion`. The page opens at 08:00 with the digest up and nothing moving.
+- **impeccable polish**: on mobile the sunk saves are spaced by depth order, so titles no longer overprint. The dashboard image is cropped to the card grid (`dashboard-cards.webp`), so no stat is cut at the edge. Schedule times now use the page's 12-hour voice (`8 am`, not `18:00`) and fit on one row at 390 px. Detector: no findings.
 - **390 px**: no horizontal overflow (`scrollWidth` 390).
 - **Copy facts**: the founder note matches the README's "Why". Small-print claims match the code: JSON export in Settings, `DELETE /auth/account`, failed-save retry in the extension.
 
