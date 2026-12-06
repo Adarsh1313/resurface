@@ -4,6 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { animate, useMotionValue, useSpring, type AnimationPlaybackControls } from 'framer-motion';
 import { DIGEST, SUNK, type Save } from './saves';
 import { InviteForm } from './InviteForm';
+import { CONTACT_LINK } from './contact';
 import { usePrefersReducedMotion } from './usePrefersReducedMotion';
 
 /* ─────────────────────────────────────────────────────────────
@@ -616,7 +617,7 @@ export function SaveSea({ copyRef }: { copyRef: React.RefObject<HTMLDivElement |
           </p>
           <InviteForm source="landing-hero" />
           <p className="ls-paper-contact">
-            Questions first? <a href="mailto:hello@resurface.app">Contact me</a>
+            Questions first? <a {...CONTACT_LINK}>Contact me</a>
           </p>
         </div>
       )}

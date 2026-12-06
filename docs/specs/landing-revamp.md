@@ -12,7 +12,7 @@ Replace the landing at `web/src/app/page.tsx` with a page whose hero acts out th
 - Design system: `design/DESIGN.md`, `design/tokens.css` (new; landing-only, app tokens untouched).
 - Removed: custom cursor, Lenis smooth scroll, old landing sections.
 - Waitlist: same `POST {API}/waitlist` contract via `useWaitlist` in `web/src/components/WaitlistForm.tsx`; `source` is `landing-hero` / `landing-footer`.
-- "Contact me" links to `mailto:hello@resurface.app` (address already in the old footer).
+- "Contact me" uses `CONTACT_LINK` in `web/src/components/landing/contact.ts`: `NEXT_PUBLIC_CONTACT_URL` if set, else the owner's X profile. `resurface.app` was registered in 2022 by someone else and has no MX records, so the old `hello@resurface.app` could never receive mail.
 
 ## Page outline
 
@@ -42,11 +42,13 @@ Replace the landing at `web/src/app/page.tsx` with a page whose hero acts out th
 - **checklist-design** (Landing Page + Waitlist): passes on headline, subhead, hero visual, one CTA (repeated at the end), benefits and objection handling (small print). Missing: social proof, waitlist count, queue position and referral. There is no real data or backend support for them, so none were invented.
 - **Contrast**: at 08:00 the caption sat on the orange horizon. It now sits under the waterline, and the warm band is pinned to the bottom 5.5rem of sky, so the copy never sits on orange.
 - **LCP**: 0.7 s on a local production build (the LCP element is the hero headline).
-- **Reduced motion**: the code path starts at 08:00 with the digest up, and no bob, wave or idle nudge runs. Not checked in a browser, because the preview pane can't emulate the media query.
+- **Reduced motion**: checked in headless Chrome with `--force-prefers-reduced-motion`. The page opens at 08:00 with the digest up and nothing moving.
+- **390 px**: no horizontal overflow (`scrollWidth` 390).
+- **Copy facts**: the founder note matches the README's "Why". Small-print claims match the code: JSON export in Settings, `DELETE /auth/account`, failed-save retry in the extension.
 
-## Open caveats
+## Resolved caveats
 
-- "Contact me" points to `hello@resurface.app` (from the old footer). Check that the mailbox exists.
-- The founder note ("Why") is written in the owner's voice from README facts. The owner should read it and adjust it.
-- The dashboard image is a crop of `docs/images/dashboard.jpg`, cut so the real X handles in its digest column are out of frame.
-- `.claude/launch.json` (configs `web` on 3107 and `web-prod` on 3108) is git-ignored, so it isn't committed.
+- Contact address: see Decisions. To use email later, set `NEXT_PUBLIC_CONTACT_URL=mailto:you@your-domain` in Vercel.
+- The `--lf-*` tokens in the main checkout's `design/tokens.css` belong to Resurface's own earlier "lost-and-found" landing (branch `landing-redesign`, commit 727cc17). They are not LocalFlow's. This branch replaces them with the save-sea tokens.
+- Social proof, waitlist count and referral are left out on purpose: there's no real data for them yet.
+- `.claude/launch.json` stays local because `.claude/` is git-ignored.

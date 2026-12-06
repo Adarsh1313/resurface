@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Logo } from '@/components/Logo';
 import { DigestSchedule } from './DigestSchedule';
 import { InviteForm } from './InviteForm';
+import { CONTACT_LINK } from './contact';
 
 export function LandingNav() {
   return (
@@ -253,7 +254,7 @@ export function Closing() {
           </p>
           <InviteForm source="landing-footer" />
           <p className="ls-paper-contact">
-            Something to ask first? <a href="mailto:hello@resurface.app">Contact me</a>
+            Something to ask first? <a {...CONTACT_LINK}>Contact me</a>
           </p>
         </div>
       </div>
@@ -269,7 +270,7 @@ export function LandingFooter() {
         <nav aria-label="Footer">
           <Link href="/login">Sign in</Link>
           <Link href="/privacy">Privacy</Link>
-          <a href="mailto:hello@resurface.app">Contact</a>
+          <a {...CONTACT_LINK}>Contact</a>
         </nav>
       </div>
     </footer>
