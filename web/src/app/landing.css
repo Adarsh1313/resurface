@@ -24,7 +24,8 @@
   overflow-x: clip;
 }
 .ls-root ::selection { background: var(--dawn); color: var(--paper-ink); }
-.ls-root em { font-style: italic; padding-right: 0.06em; }
+.ls-root em { font-style: italic; }
+.ls-hero-title em { padding-right: 0.12em; }
 
 .ls-page {
   width: 100%;
@@ -580,11 +581,18 @@
 .ls-small-grid dd { margin: 0; color: var(--foam-muted); font-size: var(--text-small); line-height: 1.5; max-width: 16rem; }
 
 .ls-closing { overflow: hidden; }
+.ls-closing { padding-bottom: clamp(7rem, 5rem + 6vw, 10rem); }
+/* a sun on the horizon, the same one as the hero */
+.ls-closing::before, .ls-closing::after { content: ""; position: absolute; left: 50%; bottom: 0; pointer-events: none; }
 .ls-closing::before {
-  content: ""; position: absolute; left: 50%; bottom: -12rem; width: 40rem; height: 24rem;
+  width: 11rem; height: 5.5rem;
   transform: translateX(-50%);
-  background: radial-gradient(closest-side, var(--dawn-glow), transparent);
-  pointer-events: none;
+  border-radius: 11rem 11rem 0 0;
+  background: radial-gradient(circle at 50% 100%, var(--dawn-soft) 0%, var(--dawn) 55%, transparent 72%);
+}
+.ls-closing::after {
+  left: 0; right: 0; height: var(--hairline);
+  background: var(--sea-line-strong);
 }
 .ls-closing-inner { position: relative; display: grid; justify-items: center; text-align: center; gap: var(--space-6); }
 .ls-closing-title { font-size: clamp(3rem, 2rem + 5vw, 6rem); line-height: 1; letter-spacing: -0.035em; }

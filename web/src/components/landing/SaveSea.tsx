@@ -84,7 +84,7 @@ function computeLayout(w: number, vh: number, copyBottom: number): Layout {
       w, mobile, water, left: 16, right: w - 16,
       height: Math.max(paper.y + paper.h + 72, depthTop + depthRange + 160),
       paper, dial: { cx: w - 16 - 56, size: 112 }, depthTop, depthRange,
-      sun: { x: w * 0.22, size: 140 }, starts,
+      sun: { x: w - 16 - 56, size: 170 }, starts, // rises behind the dial
     };
   }
 
@@ -450,8 +450,8 @@ export function SaveSea({ copyRef }: { copyRef: React.RefObject<HTMLDivElement |
           );
         })}
 
-      {/* where the digest will surface */}
-      {L && (
+      {/* where the digest will surface (desktop: it surfaces in the sky) */}
+      {L && !L.mobile && (
         <div
           ref={ghost}
           className="ls-paper-ghost"

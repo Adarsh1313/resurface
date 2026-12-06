@@ -196,7 +196,7 @@ export function Dashboard() {
             <Image
               src="/landing/dashboard.webp"
               alt="The Resurface dashboard: a status bar of reviewed, pending and snoozed saves, a 39% rescue rate ring, a weekly rhythm chart and 22 hours of backlog debt."
-              width={822}
+              width={772}
               height={660}
               sizes="(max-width: 760px) 100vw, 640px"
             />
