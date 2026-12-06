@@ -1,0 +1,100 @@
+/* Resurface — landing design tokens ("the save sea").
+ * Source of truth for the marketing page. The signed-in app keeps its
+ * --rs-* tokens in web/src/app/globals.css; the two share Geist and the
+ * brand teal, nothing else. See design/DESIGN.md.
+ * Fonts are injected by next/font as --font-fraunces / --font-geist-*.
+ */
+:root {
+  /* ── Sea (night) ─────────────────────────────────────────── */
+  --sea-abyss: #040b0e;          /* page background, deepest water */
+  --sea-deep: #07161b;           /* lower water column */
+  --sea-mid: #0d232a;            /* upper water column at night */
+  --sea-shallow: #173840;        /* water just under the surface */
+  --sea-line: rgb(190 225 228 / 0.10);   /* hairlines, depth ruler */
+  --sea-line-strong: rgb(190 225 228 / 0.20);
+  --sea-veil: rgb(4 11 14 / 0.72);       /* scrims over sunk cards */
+
+  /* ── Foam (text on dark) ─────────────────────────────────── */
+  --foam: #e9f0ef;               /* primary text on sea  (17.6:1 on abyss) */
+  --foam-muted: #9bb0b2;         /* secondary text       (8.6:1) */
+  --foam-faint: #6f8689;         /* labels, ruler ticks  (5.1:1) */
+
+  /* ── Dawn (atmosphere + the moment) ──────────────────────── */
+  --dawn-sky-night: #0a1418;
+  --dawn-sky-low: #3b2a33;       /* first light, violet-brown */
+  --dawn-sky-mid: #c9785a;       /* horizon at 7am */
+  --dawn: #ffb07c;               /* the sun, clock progress, "rising" */
+  --dawn-soft: #ffd9b8;
+  --dawn-glow: rgb(255 176 124 / 0.22);
+
+  /* ── Paper (the digest email) ────────────────────────────── */
+  --paper: #f6f0e4;
+  --paper-edge: #e6dccb;
+  --paper-ink: #1c1915;          /* 15.9:1 on paper */
+  --paper-muted: #62594d;        /* 6.1:1 on paper */
+  --paper-faint: #8a8070;        /* decorative only, never body text */
+  --paper-hover: #ede4d3;
+
+  /* ── Brand ───────────────────────────────────────────────── */
+  --teal: #2dd4bf;               /* the one interactive colour on dark */
+  --teal-ink: #042f2e;           /* text on teal */
+  --teal-deep: #0f6e66;          /* interactive colour on paper (5.4:1) */
+  --x-ink: #e7e9ea;
+  --yt-red: #ff3d3d;
+  --done: #2f7d4f;               /* "reviewed" tick on paper */
+
+  /* ── Type ────────────────────────────────────────────────── */
+  --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  --font-body: var(--font-geist-sans), "Segoe UI", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --text-hero: clamp(2.6rem, 1.6rem + 4.2vw, 5.4rem);
+  --text-h2: clamp(2rem, 1.4rem + 2.4vw, 3.4rem);
+  --text-h3: 1.375rem;
+  --text-lede: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-micro: 0.75rem;
+
+  --leading-tight: 1.02;
+  --leading-snug: 1.2;
+  --leading-body: 1.6;
+
+  /* ── Space (4pt) ─────────────────────────────────────────── */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  --measure: 38rem;              /* body copy max width */
+  --page-max: 76rem;
+  --gutter: clamp(1.25rem, 0.5rem + 3vw, 3rem);
+
+  /* ── Shape ───────────────────────────────────────────────── */
+  --radius-paper: 3px;           /* paper is crisp */
+  --radius-card: 14px;           /* X / YouTube save cards */
+  --radius-thumb: 8px;
+  --radius-pill: 999px;
+  --hairline: 1px;
+
+  /* ── Depth ───────────────────────────────────────────────── */
+  --shadow-paper: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 30px 60px -20px rgb(0 0 0 / 0.55), 0 12px 24px -12px rgb(0 0 0 / 0.4);
+  --shadow-card: 0 18px 40px -18px rgb(0 0 0 / 0.7);
+
+  /* ── Motion (see DESIGN.md › Motion) ─────────────────────── */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-press: 120ms;
+  --dur-fast: 180ms;
+  --dur-base: 260ms;
+  --dur-slow: 480ms;
+
+  --focus-ring: 0 0 0 2px var(--sea-abyss), 0 0 0 4px var(--teal);
+  --focus-ring-paper: 0 0 0 2px var(--paper), 0 0 0 4px var(--teal-deep);
+}
