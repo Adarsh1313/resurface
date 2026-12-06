@@ -3,7 +3,7 @@
 import { useState } from 'react';
 
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] as const;
-const TIMES = ['7:00', '8:00', '12:30', '18:00', '21:00'] as const;
+const TIMES = ['7 am', '8 am', '12:30 pm', '6 pm'] as const;
 
 function listDays(on: boolean[]) {
   const picked = DAYS.filter((_, i) => on[i]);
@@ -17,7 +17,7 @@ function listDays(on: boolean[]) {
 /** A small, real-feeling piece of the settings page: pick days and a time. */
 export function DigestSchedule() {
   const [on, setOn] = useState([true, false, true, false, true, false, false]);
-  const [time, setTime] = useState<(typeof TIMES)[number]>('8:00');
+  const [time, setTime] = useState<(typeof TIMES)[number]>('8 am');
   const count = on.filter(Boolean).length;
 
   return (

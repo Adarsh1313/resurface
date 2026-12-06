@@ -66,21 +66,23 @@ function computeLayout(w: number, vh: number, copyBottom: number): Layout {
     const pad = 12;
     const paper = { x: 12, y: water + 76, w: paperW, h: header + row * 5 + 236, header, row, pad };
     const depthTop = water + 70;
-    const depthRange = 560;
+    const depthRange = 640;
     const cardW = paperW - pad * 2;
     const starts: Layout['starts'] = {};
-    for (const s of [...DIGEST, ...SUNK]) {
-      const fx = (X_MOB as Record<string, number>)[s.id];
-      if (fx === undefined) continue;
+    // A narrow column can't spread cards sideways, so space them by depth order
+    // (one card per step) instead of raw depth; otherwise the shallow ones pile up.
+    const pile = [...DIGEST, ...SUNK].filter((s) => s.id in X_MOB).sort((a, b) => a.depth - b.depth);
+    pile.forEach((s, rank) => {
+      const fx = X_MOB[s.id as keyof typeof X_MOB];
       const scale = 0.84 - s.depth * 0.1;
       starts[s.id] = {
         x: 12 + fx * (w - 24 - cardW * scale) - (cardW * (1 - scale)) / 2,
-        y: depthTop + s.depth * depthRange,
+        y: depthTop + (rank / (pile.length - 1)) * depthRange,
         r: TILT[s.id] ?? 0,
         s: scale,
         d: s.depth,
       };
-    }
+    });
     return {
       w, mobile, water, left: 16, right: w - 16,
       height: Math.max(paper.y + paper.h + 72, depthTop + depthRange + 160),
